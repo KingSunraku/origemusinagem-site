@@ -3,191 +3,477 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Origem Usinagem CNC</title>
-    <!-- Biblioteca para carregar os ícones dos botões -->
+    <title>Origem Usinagem CNC | Precisão que Gera Confiança</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --dark-bg: #000000;
+            --dark-bg: #0a0a0a;
+            --dark-card: #141414;
             --gold-light: #d4ba80;
             --gold-dark: #a98544;
             --text-dark: #1A202C;
+            --text-muted: #555555;
             --text-light: #ffffff;
             --bg-gray: #f8f9fa;
         }
         
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        html { scroll-behavior: smooth; }
         body { color: var(--text-dark); line-height: 1.6; background-color: var(--bg-gray); }
         
-        /* Cabeçalho e Navegação */
+        /* Cabeçalho */
         .site-header { 
-            background: var(--dark-bg); 
-            padding: 15px 5%; 
+            background: rgba(0, 0, 0, 0.96); 
+            border-bottom: 1px solid rgba(212, 186, 128, 0.25);
+            padding: 14px 5%; 
             display: flex; 
             justify-content: space-between; 
             align-items: center; 
-            position: absolute; 
-            width: 100%;
+            position: sticky; 
             top: 0; 
             z-index: 100; 
         }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+        }
         
         .logo-img { 
-            max-width: 150px; 
+            max-width: 58px; 
             height: auto;
         }
 
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { color: var(--text-light); text-decoration: none; font-size: 1rem; transition: color 0.3s; }
+        .brand-text h1 {
+            color: var(--text-light);
+            font-size: 1.15rem;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .brand-text span {
+            color: var(--gold-light);
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-links { display: flex; gap: 22px; }
+        .nav-links a { color: #dddddd; text-decoration: none; font-size: 0.95rem; transition: color 0.3s; }
         .nav-links a:hover { color: var(--gold-light); }
 
-        /* Hero Section */
+        .btn-header {
+            background: linear-gradient(to bottom, #d8bf86, #b8924b);
+            color: #000000;
+            padding: 9px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 1px solid #85662d;
+            transition: filter 0.2s;
+        }
+        .btn-header:hover { filter: brightness(1.08); }
+
+        /* Hero Section (2 Colunas igual à referência) */
         .hero { 
             background-color: var(--dark-bg);
-            background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(212, 186, 128, 0.1) 40px, rgba(212, 186, 128, 0.1) 42px);
-            color: white; text-align: center; padding: 160px 20px 80px; position: relative;
+            background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(212, 186, 128, 0.06) 40px, rgba(212, 186, 128, 0.06) 42px);
+            color: var(--text-light); 
+            padding: 64px 5% 72px; 
         }
-        .hero h2 { font-size: 2.5rem; margin-bottom: 20px; font-weight: bold; }
-        .hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; color: #dddddd; }
-        
-        /* Botão Dourado 3D */
+
+        .hero-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 186, 128, 0.12);
+            border: 1px solid rgba(212, 186, 128, 0.35);
+            color: var(--gold-light);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-text h2 { 
+            font-size: 2.35rem; 
+            line-height: 1.15;
+            font-weight: 800; 
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            color: var(--gold-light);
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p { 
+            font-size: 1.05rem; 
+            color: #d4d4d4; 
+            margin-bottom: 28px;
+            line-height: 1.7;
+        }
+
+        /* Botões do Hero */
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
         .btn-gold { 
             background: linear-gradient(to bottom, #d8bf86, #b8924b); 
-            color: white; padding: 12px 40px; text-decoration: none; border-radius: 4px; font-size: 1.2rem; font-weight: 500; display: inline-block;
-            box-shadow: inset 1px 2px 2px rgba(255,255,255,0.6), inset -1px -2px 2px rgba(0,0,0,0.3), 2px 4px 5px rgba(0,0,0,0.4);
-            border: 1px solid #85662d; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); transition: transform 0.1s, box-shadow 0.1s;
+            color: #000000; 
+            padding: 13px 26px; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-size: 1rem; 
+            font-weight: 700; 
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: inset 1px 2px 2px rgba(255,255,255,0.5), 2px 4px 8px rgba(0,0,0,0.4);
+            border: 1px solid #85662d; 
+            transition: transform 0.1s;
         }
-        .btn-gold:active { transform: translateY(2px); box-shadow: inset 2px 3px 4px rgba(0,0,0,0.4); }
+        .btn-gold:active { transform: translateY(2px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            padding: 13px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 1px solid rgba(212, 186, 128, 0.55);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-outline:hover {
+            background: rgba(212, 186, 128, 0.12);
+            color: var(--gold-light);
+        }
+
+        /* Lista de Diferenciais no Hero */
+        .hero-highlights {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            padding-top: 20px;
+        }
+
+        .hero-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #e5e5e5;
+        }
+
+        .hero-highlights i {
+            color: var(--gold-light);
+            font-size: 0.9rem;
+        }
+
+        /* Card da Foto Real de Produção */
+        .hero-media {
+            background: var(--dark-card);
+            border: 1px solid rgba(212, 186, 128, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-caption {
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: #d4d4d4;
+            border-top: 3px solid var(--gold-dark);
+            background: #111111;
+        }
+
+        .hero-caption strong {
+            color: var(--gold-light);
+        }
 
         /* Faixa Dourada */
-        .gold-stripe { height: 40px; background: linear-gradient(to right, #b8924b, #e6d3a1, #b8924b); width: 100%; }
+        .gold-stripe { height: 10px; background: linear-gradient(to right, #b8924b, #e6d3a1, #b8924b); width: 100%; }
 
         /* Seções Gerais */
-        section { padding: 80px 5%; max-width: 1100px; margin: auto; }
-        section h2 { text-align: center; color: var(--text-dark); margin-bottom: 50px; font-size: 2rem; font-weight: bold; }
+        section { padding: 72px 5%; max-width: 1180px; margin: auto; }
+        
+        .section-eyebrow {
+            text-align: center;
+            color: var(--gold-dark);
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
 
-        /* História */
-        .about-content { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .about-content p { margin-bottom: 15px; color: #555; }
+        section h2 { 
+            text-align: center; 
+            color: var(--text-dark); 
+            margin-bottom: 16px; 
+            font-size: 2rem; 
+            font-weight: 800; 
+            line-height: 1.25;
+        }
 
-        /* Soluções Industriais (Cards iguais à imagem) */
+        .section-lead {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 48px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Soluções Industriais (Cards com barra preta e dourada) */
         .services-grid { 
             display: grid; 
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
-            gap: 30px; 
+            gap: 28px; 
         }
         
         .service-card { 
             background: white; 
-            padding: 40px 30px; 
+            padding: 40px 28px 34px; 
             border-radius: 8px; 
-            box-shadow: 0 10px 20px rgba(0,0,0,0.08); 
+            box-shadow: 0 10px 22px rgba(0,0,0,0.07); 
             text-align: center; 
             position: relative;
-            overflow: hidden; /* Mantém a barra do topo dentro das bordas arredondadas */
+            overflow: hidden;
         }
         
-        /* A barra preta e dourada no topo de cada card */
         .service-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 18px; /* Espessura da barra preta */
-            background-color: var(--dark-bg);
-            border-bottom: 3px solid var(--gold-dark); /* O filete dourado */
+            height: 16px;
+            background-color: #000000;
+            border-bottom: 3px solid var(--gold-dark);
         }
 
         .service-card h3 { 
-            margin-top: 10px;
-            margin-bottom: 20px; 
+            margin-top: 8px;
+            margin-bottom: 14px; 
             color: var(--text-dark); 
             font-size: 1.3rem;
         }
         
         .service-card p {
-            color: #666;
-            font-size: 1rem;
-            line-height: 1.6;
+            color: #666666;
+            font-size: 0.98rem;
+            line-height: 1.65;
         }
 
+        /* História */
+        .about-content { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            border-left: 4px solid var(--gold-dark);
+        }
+        .about-content p { margin-bottom: 15px; color: #555555; font-size: 1.02rem; }
+        .about-content p:last-child { margin-bottom: 0; }
+
         /* Botões de Contato 3D */
-        .contact-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
-        .btn-3d { display: flex; align-items: center; gap: 10px; padding: 12px 25px; color: white; text-decoration: none; font-size: 1.1rem; font-weight: bold; border-radius: 4px; box-shadow: inset 2px 2px 3px rgba(255,255,255,0.5), inset -2px -3px 3px rgba(0,0,0,0.3), 3px 4px 6px rgba(0,0,0,0.2); transition: transform 0.1s; }
+        .contact-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 24px; }
+        .btn-3d { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            padding: 12px 25px; 
+            color: white; 
+            text-decoration: none; 
+            font-size: 1.05rem; 
+            font-weight: bold; 
+            border-radius: 4px; 
+            box-shadow: inset 2px 2px 3px rgba(255,255,255,0.45), inset -2px -3px 3px rgba(0,0,0,0.3), 3px 4px 6px rgba(0,0,0,0.2); 
+            transition: transform 0.1s; 
+        }
         .btn-3d:active { transform: translateY(2px); box-shadow: inset 2px 3px 5px rgba(0,0,0,0.4); }
         .btn-whatsapp { background: linear-gradient(to bottom, #34d86b, #1da34b); border: 1px solid #147936; }
         .btn-email { background: linear-gradient(to bottom, #69d1f3, #3da2c4); border: 1px solid #287a96; }
         .btn-linkedin { background: linear-gradient(to bottom, #008cc9, #006390); border: 1px solid #004566; }
         .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); border: 1px solid #8e155c; }
 
+        /* Rodapé */
+        footer {
+            background: #000000;
+            color: #aaaaaa;
+            text-align: center;
+            padding: 24px 5%;
+            font-size: 0.88rem;
+            border-top: 2px solid var(--gold-dark);
+        }
+
         /* Responsividade para Celular */
-        @media (max-width: 768px) {
-            .site-header { flex-direction: column; gap: 15px; position: relative; }
-            .logo-img { max-width: 120px; }
-            .nav-links { gap: 15px; }
-            .hero { padding: 60px 20px 40px; }
-            .hero h2 { font-size: 1.8rem; }
-            .btn-3d { width: 100%; justify-content: center; }
-            .services-grid { grid-template-columns: 1fr; } /* Cartões um embaixo do outro no celular */
+        @media (max-width: 900px) {
+            .hero-container { grid-template-columns: 1fr; gap: 32px; }
+            .hero-media img { height: 300px; }
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .site-header { padding: 12px 4%; }
+            .brand-text h1 { font-size: 1rem; }
+            .btn-header { padding: 8px 14px; font-size: 0.82rem; }
+            .hero { padding: 40px 5% 56px; }
+            .hero-text h2 { font-size: 1.75rem; }
+            .btn-gold, .btn-outline, .btn-3d { width: 100%; justify-content: center; }
+            .about-content { padding: 26px; }
         }
     </style>
 </head>
 <body>
 
     <header class="site-header">
-        <!-- Coloque o arquivo logo.png na mesma pasta do seu index.html -->
-        <img src="LogoOrigem.png" alt="Logo Origem Usinagem" class="logo-img">
+        <a href="#" class="brand-box">
+            <img src="logo.png" alt="Logo Origem Usinagem" class="logo-img">
+            <div class="brand-text">
+                <h1>ORIGEM USINAGEM</h1>
+                <span>Precisão que gera confiança</span>
+            </div>
+        </a>
         
-        <nav class="nav-links">
-            <a href="#historia">História</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#contato">Contato</a>
-        </nav>
+        <div class="nav-right">
+            <nav class="nav-links">
+                <a href="#servicos">O que fabricamos</a>
+                <a href="#historia">História</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <a href="https://wa.me/5511952425188?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20usinagem." target="_blank" class="btn-header">Pedir orçamento</a>
+        </div>
     </header>
 
     <div class="hero">
-        <h2>Precisão que Impulsiona a Indústria</h2>
-        <p>Especialistas em tornearia CNC, fabricação de peças sob medida e industrialização por encomenda para operações B2B de alta exigência.</p>
-        <a href="#contato" class="btn-gold">Solicitar orçamento</a>
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="location-badge">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Jardim Colorado • Zona Leste • São Paulo/SP
+                </div>
+
+                <h2>Torneamento CNC e Peças sob Medida para a Indústria</h2>
+                <div class="hero-subtitle">Precisão em cada detalhe</div>
+
+                <p>
+                    Usinagem de alta precisão com foco B2B: torneamento CNC próprio, industrialização por encomenda, peças sob medida e usinagem seriada conforme desenho técnico ou amostra. Quando a peça pede fresamento ou outro processo complementar, atendemos por meio de empresas parceiras e entregamos a peça completa. Envie o desenho e receba seu orçamento direto no WhatsApp.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="https://wa.me/5511952425188?text=Ol%C3%A1!%20Quero%20enviar%20um%20desenho%20t%C3%A9cnico%20para%20or%C3%A7amento." target="_blank" class="btn-gold">
+                        <i class="fab fa-whatsapp"></i> Enviar desenho no WhatsApp
+                    </a>
+                    <a href="#servicos" class="btn-outline">
+                        Ver peças e soluções
+                    </a>
+                </div>
+
+                <ul class="hero-highlights">
+                    <li><i class="fas fa-check-circle"></i> Fabricação conforme desenho do cliente ou amostra</li>
+                    <li><i class="fas fa-check-circle"></i> De pequenos a grandes lotes sob medida e em série</li>
+                    <li><i class="fas fa-check-circle"></i> Aço, inox, alumínio, latão e poliacetal</li>
+                </ul>
+            </div>
+
+            <div class="hero-media">
+                <!-- Faça upload da foto das roldanas no GitHub com o nome pecas-destaque.jpg -->
+                <img src="pecas-destaque.jpg" alt="Roldanas torneadas em série pela Origem Usinagem">
+                <div class="hero-caption">
+                    <strong>Produção real da Origem:</strong> roldanas torneadas em série, direto do torno para a sua indústria.
+                </div>
+            </div>
+        </div>
     </div>
     
     <div class="gold-stripe"></div>
 
-    <section id="historia">
-        <h2>Nossa História</h2>
-        <div class="about-content">
-            <p>A <strong>Origem Usinagem CNC</strong> não nasceu em um galpão espelhado com máquinas recém-saídas da caixa. Nossa história começa de forma honesta e raiz: dentro de uma garagem, movida pelo suor e pelo sonho de transformar mais de 20 anos de experiência prática em um negócio próprio.</p>
-            <p>Durante duas décadas, nosso fundador atuou como programador CNC em grandes empresas do setor metalúrgico, vivenciando o rigor das tolerâncias, a pressão dos prazos e o altíssimo nível de exigência da indústria. Hoje, toda essa bagagem técnica e capacidade de resolução de problemas está, sem intermediários, à disposição da sua empresa.</p>
-            <p>Nossa estrutura inicial é rústica e construída com muito esforço. Operamos com um maquinário clássico e robusto, adquirido para dar o pontapé inicial nesta jornada de progresso contínuo. Nós sabemos que a verdadeira precisão não está na carenagem de um equipamento novo, mas sim na mente, na vivência e no capricho de quem o programa.</p>
-        </div>
-    </section>
-
-    <!-- SEÇÃO DE SERVIÇOS ADICIONADA -->
     <section id="servicos">
-        <h2>Soluções Industriais</h2>
+        <div class="section-eyebrow">O que a Origem fabrica</div>
+        <h2>Usinagem de precisão para quem precisa repor, adaptar ou produzir sem depender de peça de prateleira</h2>
+        <p class="section-lead">
+            Torneamento CNC próprio e, quando a peça exige, fresamento e outros processos complementares por empresas parceiras — entregando o componente pronto para a sua linha.
+        </p>
+
         <div class="services-grid">
             <div class="service-card">
-                <h3>Usinagem CNC</h3>
-                <p>Fabricação seriada de peças com alto rigor dimensional. Trabalhamos com aço carbono, inox, alumínio e ligas especiais.</p>
+                <h3>Torneamento CNC Seriado</h3>
+                <p>Fabricação de pequenos a grandes lotes com alto rigor dimensional em aço carbono, inox, alumínio, latão e poliacetal.</p>
             </div>
             <div class="service-card">
                 <h3>Peças sob Medida</h3>
-                <p>Desenvolvimento e usinagem de componentes exclusivos baseados em desenhos técnicos e projetos específicos do cliente.</p>
+                <p>Desenvolvimento e usinagem de componentes exclusivos conforme desenho técnico ou amostra física do cliente.</p>
             </div>
             <div class="service-card">
-                <h3>Industrialização</h3>
-                <p>Recebemos a sua matéria-prima e entregamos a peça finalizada com acabamento impecável, reduzindo seus custos operacionais.</p>
+                <h3>Industrialização Completa</h3>
+                <p>Recebemos a sua matéria-prima e entregamos a peça finalizada, integrando fresamento e acabamentos via parceiros homologados.</p>
             </div>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="section-eyebrow">Quem está por trás do torno</div>
+        <h2>Nossa História</h2>
+        <div class="about-content">
+            <p>A <strong>Origem Usinagem CNC</strong> não nasceu em um galpão espelhado com máquinas recém-saídas da caixa. Nossa história começa de forma honesta e raiz: movida pelo suor e pelo sonho de transformar mais de 20 anos de experiência prática em um negócio próprio.</p>
+            <p>Durante duas décadas, nosso fundador atuou como programador e torneiro CNC em grandes empresas do setor metalúrgico, vivenciando o rigor das tolerâncias, a pressão dos prazos e o altíssimo nível de exigência da indústria. Hoje, toda essa bagagem técnica e capacidade de resolução de problemas está, sem intermediários, à disposição da sua empresa.</p>
+            <p>Nós sabemos que a verdadeira precisão não está na carenagem de um equipamento novo, mas sim na mente, na vivência e no capricho de quem o programa.</p>
         </div>
     </section>
 
     <section id="contato">
-        <h2>Fale Conosco</h2>
+        <div class="section-eyebrow">Atendimento direto</div>
+        <h2>Envie seu Desenho ou Amostra</h2>
+        <p class="section-lead">Fale direto com quem produz e receba sua cotação técnica sem burocracia.</p>
         
         <div class="contact-buttons">
-            <a href="https://wa.me/5511961184489" target="_blank" class="btn-3d btn-whatsapp">
+            <a href="https://wa.me/5511952425188?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20cota%C3%A7%C3%A3o%20com%20a%20Origem%20Usinagem." target="_blank" class="btn-3d btn-whatsapp">
                 <i class="fab fa-whatsapp"></i> WhatsApp
             </a>
             <a href="mailto:origemusinagem@gmail.com" class="btn-3d btn-email">
@@ -201,6 +487,10 @@
             </a>
         </div>
     </section>
+
+    <footer>
+        Origem Usinagem CNC • Jardim Colorado, Zona Leste – São Paulo/SP • Precisão que gera confiança
+    </footer>
 
 </body>
 </html>
