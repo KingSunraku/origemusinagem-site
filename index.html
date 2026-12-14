@@ -53,9 +53,7 @@
             display: block;
         }
 
-        .brand-text {
-            min-width: 0;
-        }
+        .brand-text { min-width: 0; }
 
         .brand-text h1 {
             color: var(--text-light);
@@ -101,7 +99,7 @@
         }
         .btn-header:hover { filter: brightness(1.08); }
 
-        /* Hero Section (2 Colunas) */
+        /* Hero Section */
         .hero { 
             background-color: var(--dark-bg);
             background-image: repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(212, 186, 128, 0.06) 40px, rgba(212, 186, 128, 0.06) 42px);
@@ -202,7 +200,7 @@
             color: var(--gold-light);
         }
 
-        /* Lista de Diferenciais no Hero */
+        /* Lista de Diferenciais */
         .hero-highlights {
             list-style: none;
             display: grid;
@@ -225,7 +223,7 @@
             flex-shrink: 0;
         }
 
-        /* Card da Foto Real de Produção */
+        /* Carrossel de Fotos no Hero */
         .hero-media {
             background: var(--dark-card);
             border: 1px solid rgba(212, 186, 128, 0.3);
@@ -235,11 +233,83 @@
             width: 100%;
         }
 
-        .hero-media img {
+        .carousel-viewport {
+            position: relative;
             width: 100%;
             height: 390px;
+            overflow: hidden;
+            background: #0d0d0d;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.65s ease-in-out;
+            pointer-events: none;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
             display: block;
+        }
+
+        /* Setas de Navegação */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.55);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 186, 128, 0.4);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .carousel-btn:hover { background: rgba(0, 0, 0, 0.85); }
+        .carousel-btn.prev { left: 12px; }
+        .carousel-btn.next { right: 12px; }
+
+        /* Indicadores (Bolinhas) */
+        .carousel-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 5;
+            background: rgba(0, 0, 0, 0.45);
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .carousel-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .carousel-dot.active {
+            background: var(--gold-light);
+            transform: scale(1.2);
         }
 
         .hero-caption {
@@ -248,11 +318,12 @@
             color: #d4d4d4;
             border-top: 3px solid var(--gold-dark);
             background: #111111;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
         }
 
-        .hero-caption strong {
-            color: var(--gold-light);
-        }
+        .hero-caption strong { color: var(--gold-light); }
 
         /* Faixa Dourada */
         .gold-stripe { height: 10px; background: linear-gradient(to right, #b8924b, #e6d3a1, #b8924b); width: 100%; }
@@ -315,18 +386,8 @@
             border-bottom: 3px solid var(--gold-dark);
         }
 
-        .service-card h3 { 
-            margin-top: 8px;
-            margin-bottom: 14px; 
-            color: var(--text-dark); 
-            font-size: 1.3rem;
-        }
-        
-        .service-card p {
-            color: #666666;
-            font-size: 0.98rem;
-            line-height: 1.65;
-        }
+        .service-card h3 { margin-top: 8px; margin-bottom: 14px; color: var(--text-dark); font-size: 1.3rem; }
+        .service-card p { color: #666666; font-size: 0.98rem; line-height: 1.65; }
 
         /* História */
         .about-content { 
@@ -373,7 +434,7 @@
         /* Responsividade Tablet / Mobile */
         @media (max-width: 900px) {
             .hero-container { grid-template-columns: 1fr; gap: 32px; }
-            .hero-media img { height: 280px; }
+            .carousel-viewport { height: 280px; }
             .nav-links { display: none; }
         }
 
@@ -397,7 +458,6 @@
             .about-content { padding: 24px 18px; }
         }
 
-        /* Telas muito estreitas (ex: celulares menores de 380px) */
         @media (max-width: 380px) {
             .brand-text span { display: none; }
             .brand-text h1 { font-size: 0.82rem; }
@@ -457,10 +517,32 @@
                 </ul>
             </div>
 
-            <div class="hero-media">
-                <img src="pecas-destaque.jpg" alt="Roldanas torneadas em série pela Origem Usinagem">
-                <div class="hero-caption">
-                    <strong>Produção real da Origem:</strong> roldanas torneadas em série, direto do torno para a sua indústria.
+            <!-- CARROSSEL DE PRODUÇÃO REAL -->
+            <div class="hero-media" id="heroCarousel">
+                <div class="carousel-viewport">
+                    <!-- FOTO 1 -->
+                    <div class="carousel-slide active" data-caption="<strong>Produção real da Origem:</strong> roldanas torneadas em série, direto do torno para a sua indústria.">
+                        <img src="pecas-destaque.jpg" alt="Roldanas torneadas em série pela Origem Usinagem">
+                    </div>
+
+                    <!-- FOTO 2 (suba no GitHub como pecas-2.jpg e ajuste o texto da legenda se quiser) -->
+                    <div class="carousel-slide" data-caption="<strong>Peças sob medida:</strong> usinagem de precisão conforme desenho técnico ou amostra física.">
+                        <img src="pecas-2.jpg" alt="Peças usinadas sob medida">
+                    </div>
+
+                    <!-- FOTO 3 (suba no GitHub como pecas-3.jpg e ajuste o texto da legenda se quiser) -->
+                    <div class="carousel-slide" data-caption="<strong>Acabamento rigoroso:</strong> controle dimensional em aço, inox, alumínio, latão e poliacetal.">
+                        <img src="pecas-3.jpg" alt="Acabamento de precisão em usinagem CNC">
+                    </div>
+
+                    <button class="carousel-btn prev" aria-label="Foto anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-btn next" aria-label="Próxima foto"><i class="fas fa-chevron-right"></i></button>
+
+                    <div class="carousel-dots" id="carouselDots"></div>
+                </div>
+
+                <div class="hero-caption" id="carouselCaption">
+                    <span><strong>Produção real da Origem:</strong> roldanas torneadas em série, direto do torno para a sua indústria.</span>
                 </div>
             </div>
         </div>
@@ -525,6 +607,72 @@
     <footer>
         Origem Usinagem CNC • Jardim Colorado, Zona Leste – São Paulo/SP • Precisão que gera confiança
     </footer>
+
+    <!-- Script do Carrossel Automático -->
+    <script>
+        (function () {
+            const carousel = document.getElementById('heroCarousel');
+            const slides = carousel.querySelectorAll('.carousel-slide');
+            const dotsContainer = document.getElementById('carouselDots');
+            const captionEl = document.getElementById('carouselCaption');
+            const prevBtn = carousel.querySelector('.prev');
+            const nextBtn = carousel.querySelector('.next');
+
+            let currentIndex = 0;
+            let timer;
+            const intervalMs = 4000; // Tempo de troca: 4000 = 4 segundos
+
+            // Cria as bolinhas automaticamente conforme o número de fotos
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Ir para foto ' + (idx + 1));
+                dot.addEventListener('click', () => {
+                    goToSlide(idx);
+                    restartAutoPlay();
+                });
+                dotsContainer.appendChild(dot);
+            });
+
+            const dots = dotsContainer.querySelectorAll('.carousel-dot');
+
+            function goToSlide(index) {
+                slides[currentIndex].classList.remove('active');
+                dots[currentIndex].classList.remove('active');
+
+                currentIndex = (index + slides.length) % slides.length;
+
+                slides[currentIndex].classList.add('active');
+                dots[currentIndex].classList.add('active');
+                captionEl.innerHTML = '<span>' + slides[currentIndex].dataset.caption + '</span>';
+            }
+
+            function startAutoPlay() {
+                timer = setInterval(() => goToSlide(currentIndex + 1), intervalMs);
+            }
+
+            function restartAutoPlay() {
+                clearInterval(timer);
+                startAutoPlay();
+            }
+
+            prevBtn.addEventListener('click', () => {
+                goToSlide(currentIndex - 1);
+                restartAutoPlay();
+            });
+
+            nextBtn.addEventListener('click', () => {
+                goToSlide(currentIndex + 1);
+                restartAutoPlay();
+            });
+
+            // Pausa quando passa o mouse por cima
+            carousel.addEventListener('mouseenter', () => clearInterval(timer));
+            carousel.addEventListener('mouseleave', startAutoPlay);
+
+            startAutoPlay();
+        })();
+    </script>
 
 </body>
 </html>
